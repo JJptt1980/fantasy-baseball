@@ -1,4 +1,6 @@
 // 共用互動元件（Apple 風格）：震動、復原提示、底部詳情卡、左右滑、下拉更新、小折線、迷你長條、載入骨架
+import { dataTimeText, sourceInfo } from './datatime.js';
+
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // ── 震動：每種事件一種節奏 ──
@@ -280,4 +282,24 @@ export function countUp(root = document) {
     };
     requestAnimationFrame(step);
   }
+}
+
+// ── 資料時間小標籤 ──
+// 頁面上放 <p class="dt-tag" data-dt="yahoo mlb"></p>，這裡自動填字：
+// 正常「資料時間 ○點○分」；抓不到用舊資料時變橘色「資料來源暫時無法使用，目前是 ○月○日 ○點的資料」
+export function refreshDataTime() {
+  if (typeof document === 'undefined') return;
+  for (const el of document.querySelectorAll('[data-dt]')) {
+    const infos = el.dataset.dt.split(/\s+/).map((src) => [src, sourceInfo(src)]).filter(([, i]) => i);
+    const label = { yahoo: 'Yahoo', mlb: 'MLB' };
+    const lines = infos.map(([src, i]) => ({ stale: !!i.stale, text: `${infos.length > 1 ? `${label[src] ?? src}：` : ''}${dataTimeText(i)}` })).filter((x) => x.text);
+    el.hidden = !lines.length;
+    el.classList.toggle('stale', lines.some((x) => x.stale));
+    el.innerHTML = lines.map((x) => `<span class="${x.stale ? 'stale' : ''}">${esc(x.text)}</span>`).join('');
+  }
+}
+if (typeof window !== 'undefined') {
+  window.addEventListener('datatime:change', refreshDataTime);
+  // 「今天」「昨天」的說法會隨時間變，每分鐘重寫一次
+  setInterval(refreshDataTime, 60e3);
 }

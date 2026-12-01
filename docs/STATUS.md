@@ -1,5 +1,14 @@
 # 專案狀態
 
+## 2026-12-01 資料來源備援＋資料時間
+- `js/datatime.js`：記錄 mlb、yahoo 目前用的是幾點的資料、是不是抓不到才用舊的；`ui-kit.js` 的 `refreshDataTime()` 自動填 `[data-dt]` 小標籤（選秀、球季中、即時頁）
+- MLB（mlb.js）：抓失敗 → 任何一份舊快取（近況會找最近一次存的 mlb.range.*）→ App 內建 `data/weekly-<年>.json` 加總（目前只有 2026）→ 都沒有才顯示錯誤
+- 即時頁（live.js）：斷線時用這次打開 App 後抓過的上一份（只在記憶體，關掉 App 就沒有）
+- Yahoo（yahoo-source.js `cached()`）：leagues、matchup、roster（每隊一份不分日期）、freeAgents、rules、teams 讀成功就存 `ys.*`；失敗回傳上一份並標舊資料，要重新登入時標「請重新登入 Yahoo」。ys.* 是暫存，不放進資料包
+- 球季中：Yahoo 完全沒資料時改成只用 MLB 近況排名，橘字註明「無法確認誰還沒被選走」
+- 測試：`tests/datasource.test.js`（8 個）；瀏覽器實測 Yahoo 失敗 → MLB 近況排名正常顯示
+- 待測：V2126 開飛航模式各頁不空白、有時間標籤（V2126 留給熱點雷達，要跟總機排隊）
+
 ## 2026-11-26 App 內更新
 - 公開的 `JJptt1980/fantasy-baseball-beta` 只放 APK（xuanxiu.apk）和 update.json；固定的 `feed` Release 放最新的 update.json
 - 原生 `Updater.java`（window.Updater）：check()／install()／state()／version()，背景查與下載、比對 SHA-256、跳出系統安裝畫面；第一次要使用者自己允許「安裝不明應用程式」

@@ -715,3 +715,7 @@ details[open] > summary::before { transform: rotate(45deg); }
 .upd-go span { font-size: var(--fs-sub); opacity: .9; }
 .upd-x { width: 44px; border: 0; background: transparent; color: inherit; font-size: 1.1rem; }
 .upd-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0 4px; }
+/* 資料時間小標籤：平常淡淡一行；用舊資料時變橘色提醒 */
+.dt-tag { display: flex; flex-direction: column; gap: 2px; margin: 4px 0 8px; font-size: var(--fs-caption, 12px); color: var(--muted); font-variant-numeric: tabular-nums; }
+.dt-tag .stale { color: var(--warn, #e8a400); font-weight: 600; }
+.sumline.warn { color: var(--warn, #e8a400); }

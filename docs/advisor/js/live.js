@@ -2,6 +2,7 @@
 // 本週至今（MLB 逐日數據，只算先發格子的球員）＋今天比賽（即時比分、boxscore）＋週末預估（剩餘場數 × 最近 14 天）
 import { CATS, normName, teamLine } from './pickup.js';
 import { ipToFloat } from './mlb.js';
+import { noteSource } from './datatime.js';
 
 const API = 'https://statsapi.mlb.com/api/v1';
 const DAY = 86400e3;
@@ -16,11 +17,18 @@ const cache = new Map();
 async function getJson(url, ttlMs = 0) {
   const c = cache.get(url);
   if (c && (ttlMs === Infinity || Date.now() - c.at < ttlMs)) return c.data;
-  const r = await fetch(url);
-  if (!r.ok) throw new Error(`MLB 數據讀取失敗（${r.status}）`);
-  const data = await r.json();
-  cache.set(url, { at: Date.now(), data });
-  return data;
+  try {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(`MLB 數據讀取失敗（${r.status}）`);
+    const data = await r.json();
+    cache.set(url, { at: Date.now(), data });
+    noteSource('mlb', { at: Date.now(), stale: false });
+    return data;
+  } catch (e) {
+    // 斷線時用這次打開 App 之後抓過的上一份（自動更新時畫面不會變空白）
+    if (c) { noteSource('mlb', { at: c.at, stale: true }); return c.data; }
+    throw e;
+  }
 }
 
 // ── MLB 資料 ──

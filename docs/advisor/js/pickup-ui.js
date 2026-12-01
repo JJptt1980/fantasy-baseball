@@ -104,6 +104,7 @@ async function loadLeague(week) {
   st.win = await recentWindow(14);
   st.idx = weeklyIndex(toMaps(await rangeStats(st.win.start, st.win.end)), st.win.days);
   st.loaded = true;
+  st.mlbOnly = false;
   $('#pk-who').textContent = `${lg.name}｜${st.myName}`;
   $('#pk-login').textContent = '登出';
   status('');
@@ -137,8 +138,23 @@ function handleError(e) {
     b.onclick = () => loadAll({ keepWeek: true });
     $('#pk-status').append(b);
   }
-  if (!st.result) $('#pk-list').innerHTML = '';
   haptic('error');
+  // Yahoo 完全沒資料（連手機裡的舊資料都沒有）→ 只用 MLB 近況排名，不能確認誰還沒被選走
+  if (!st.loaded) loadMlbOnly().catch((e2) => { console.error(e2); if (!st.result) $('#pk-list').innerHTML = ''; });
+}
+
+async function loadMlbOnly() {
+  st.win = await recentWindow(14);
+  st.idx = weeklyIndex(toMaps(await rangeStats(st.win.start, st.win.end)), st.win.days);
+  st.fa = [...st.idx.values()].map((p) => ({ name: p.name, side: p.side }));
+  st.myRoster = [];
+  st.oppRoster = null;
+  st.oppName = null;
+  st.mlbOnly = true;
+  st.loaded = true;
+  if (st.mode === 'opp') st.mode = 'recent';
+  compute();
+  st.loaded = false; // Yahoo 恢復後重新讀取時照正常流程
 }
 
 // ── 計算與畫面 ──
@@ -165,6 +181,11 @@ function renderSummary() {
       <div class="sumline">關鍵拉鋸：${close.map(([c, m]) => `<span class="tag ${m >= 0 ? 'good' : 'bad'}">${esc(CAT_LABEL[c])} ${m >= 0 ? '小贏' : '小輸'}</span>`).join('')}</div>`;
   }
   box.hidden = false;
+  if (st.mlbOnly) {
+    box.innerHTML = `<div class="sumline warn">Yahoo 資料暫時讀不到：下面只用 MLB 最近 ${st.win.days} 天表現排名，<b>無法確認誰還沒被選走</b>，撿之前請到 Yahoo 確認。</div>
+      <div class="sumline muted small">近況期間：${esc(st.win.start)}～${esc(st.win.end)}</div>`;
+    return;
+  }
   box.innerHTML = `
     <div class="sumline muted small">近況期間：${esc(st.win.start)}～${esc(st.win.end)}（${st.win.days} 天，換算成一週）｜可撿球員 ${st.fa.length} 人</div>
     <div class="sumline">你的弱項：${weak.map(([c]) => `<span class="tag bad">${esc(CAT_LABEL[c])}</span>`).join('')}
