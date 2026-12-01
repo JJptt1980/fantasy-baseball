@@ -7,7 +7,8 @@
 - Yahoo（yahoo-source.js `cached()`）：leagues、matchup、roster（每隊一份不分日期）、freeAgents、rules、teams 讀成功就存 `ys.*`；失敗回傳上一份並標舊資料，要重新登入時標「請重新登入 Yahoo」。ys.* 是暫存，不放進資料包
 - 球季中：Yahoo 完全沒資料時改成只用 MLB 近況排名，橘字註明「無法確認誰還沒被選走」
 - 測試：`tests/datasource.test.js`（8 個）；瀏覽器實測 Yahoo 失敗 → MLB 近況排名正常顯示
-- 待測：V2126 開飛航模式各頁不空白、有時間標籤（V2126 留給熱點雷達，要跟總機排隊）
+- 2026-12-01 V2126 實測飛航模式：選秀、球季中、即時、模擬都不空白；Yahoo 標「資料來源暫時無法使用，目前是 14點的資料」，球季中仍有 8 人推薦；MLB 當天已抓過所以顯示正常時間
+- 已知：休賽季時球季中頁最上面是說明卡，資料時間標籤在卡片下面（要往下一點才看到）
 
 ## 2026-11-26 App 內更新
 - 公開的 `JJptt1980/fantasy-baseball-beta` 只放 APK（xuanxiu.apk）和 update.json；固定的 `feed` Release 放最新的 update.json
