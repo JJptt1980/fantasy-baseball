@@ -1,5 +1,7 @@
 # Fantasy 棒球助手（Yahoo Fantasy Baseball 輔助 PWA）
 
+[![作者首頁](https://img.shields.io/badge/%E4%BD%9C%E8%80%85%E9%A6%96%E9%A0%81-jjptt1980.github.io-0A84FF)](https://jjptt1980.github.io/)
+
 手機優先、深色模式的 PWA，用 Yahoo 帳號登入後查看 H2H 對戰各類別的領先/落後與整體戰況（例如 `6-4-0`）。休賽季可選 2026 球季的任一週看歷史對戰。
 
 - 前端：https://jjptt1980.github.io/fantasy-baseball/
