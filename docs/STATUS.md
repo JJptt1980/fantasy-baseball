@@ -1,5 +1,10 @@
 # 專案狀態
 
+## 2026-12-29 Duet 研究文件（AI 查的公開資料，沒核對；引用前打開原文看）
+- U7 [夢幻棒球可用的公開資料來源](https://claude.ai/artifact/MV8RZeW7nmecdZrkz4bthG)
+- U8 [夢幻棒球工具和 App 比較](https://claude.ai/artifact/JPPV6GSq34pQ1S1A5Dxk8i)
+- U9 [2027 大聯盟和中職規則變動與開季日期](https://claude.ai/artifact/QEzfKzVa7wNASrHS58UgsS)
+
 ## 2026-12-01 資料來源備援＋資料時間
 - `js/datatime.js`：記錄 mlb、yahoo 目前用的是幾點的資料、是不是抓不到才用舊的；`ui-kit.js` 的 `refreshDataTime()` 自動填 `[data-dt]` 小標籤（選秀、球季中、即時頁）
 - MLB（mlb.js）：抓失敗 → 任何一份舊快取（近況會找最近一次存的 mlb.range.*）→ App 內建 `data/weekly-<年>.json` 加總（目前只有 2026）→ 都沒有才顯示錯誤
